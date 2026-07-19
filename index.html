@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Louise</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#DDB398" id="themeColorMeta">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Louise">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --periwinkle:#8B93E8;
+    --periwinkle-soft:#DADDF8;
+    --burgundy:#7C2B43;
+    --burgundy-soft:#EBD3D9;
+    --cornflower:#5B8DEF;
+    --cornflower-soft:#D6E3FC;
+    --butter-green:#B7C98F;
+    --butter-green-soft:#E9EFDC;
+    --baby-yellow:#F4E29A;
+    --baby-yellow-soft:#FBF3D6;
+
+    --bg:#F8F7FC;
+    --card:#FFFFFF;
+    --border:#E6E2F5;
+    --ink:#2D2B3A;
+    --ink-soft:#6B6880;
+    --accent:#6C6FDB;
+    --accent-deep:#54549C;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:270px;
+    flex-shrink:0;
+    background:var(--card);
+    border-right:1px solid var(--border);
+    padding:24px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+  }
+  .brand{
+    font-family:'Alex Brush', cursive;
+    font-weight:400;
+    font-size:34px;
+    letter-spacing:0.01em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand .dot{
+    width:11px;height:11px;border-radius:50%;
+    background:#DDB398;
+    display:inline-block;
+  }
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    border:none;
+    border-radius:10px;
+    padding:10px 14px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{
+    background:var(--accent);
+    color:#fff;
+  }
+  .btn-primary:hover{background:var(--accent-deep);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    border:1px solid var(--border);
+  }
+  .btn-ghost:hover{background:var(--bg);}
+  .btn-block{width:100%;}
+
+  .section-label{
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+
+  .chores{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+  }
+  .chore-add{
+    display:flex;
+    gap:6px;
+    margin-bottom:4px;
+  }
+  .chore-add input{
+    flex:1;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px 10px;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .chore-add input:focus{outline:2px solid var(--periwinkle-soft);}
+  .chore-add button{
+    background:var(--periwinkle);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    width:34px;
+    font-size:16px;
+    cursor:pointer;
+    line-height:1;
+  }
+  .chore-item{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    padding:8px 9px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--bg);
+  }
+  .chore-check{
+    width:17px;height:17px;
+    border-radius:5px;
+    border:1.5px solid var(--accent);
+    flex-shrink:0;
+    margin-top:1px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    background:#fff;
+  }
+  .chore-check.done{
+    background:var(--accent);
+  }
+  .chore-check.done svg{display:block;}
+  .chore-check svg{display:none;width:11px;height:11px;stroke:#fff;stroke-width:3;}
+  .chore-text{
+    font-size:13.5px;
+    flex:1;
+    line-height:1.35;
+    word-break:break-word;
+  }
+  .chore-text.done{
+    text-decoration:line-through;
+    color:var(--ink-soft);
+  }
+  .chore-del{
+    background:none;border:none;cursor:pointer;color:var(--ink-soft);
+    font-size:15px;padding:0 2px;flex-shrink:0;
+    opacity:.5;
+  }
+  .chore-del:hover{opacity:1;color:var(--burgundy);}
+  .chore-empty{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    padding:10px 2px;
+  }
+
+  .legend{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+  .legend-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .swatch{
+    width:11px;height:11px;border-radius:3px;flex-shrink:0;
+  }
+
+  .theme-switch{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .theme-card{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:7px 8px;
+    cursor:pointer;
+    background:#fff;
+  }
+  .theme-card.active{
+    border-color:var(--ink);
+  }
+  .theme-card .swatches{
+    display:flex;
+  }
+  .theme-card .swatches span{
+    width:14px;height:14px;
+    margin-left:-4px;
+    border-radius:50%;
+    border:1.5px solid #fff;
+  }
+  .theme-card .swatches span:first-child{margin-left:0;}
+  .theme-card .theme-name{
+    font-size:12px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .icon-color-picker{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  .icon-color-opt{
+    width:26px;height:26px;
+    border-radius:8px;
+    cursor:pointer;
+    border:2px solid transparent;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.06);
+  }
+  .icon-color-opt.selected{
+    border-color:var(--ink);
+  }
+  .shared-note{
+    font-size:11px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    border-top:1px solid var(--border);
+    padding-top:14px;
+  }
+
+  /* ---------- Main ---------- */
+  .main{
+    flex:1;
+    padding:26px 32px 32px;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+  }
+  .cal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .cal-title{
+    font-family:'Alex Brush', cursive;
+    font-size:46px;
+    font-weight:400;
+    letter-spacing:0.01em;
+    line-height:1;
+  }
+  .status-bar{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .status-dot{
+    color:var(--border);
+  }
+  .cal-nav{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-btn{
+    width:32px;height:32px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:#fff;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink);
+    font-size:15px;
+  }
+  .nav-btn:hover{background:var(--bg);}
+
+  .grid-wrap{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .weekdays{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    border-bottom:1px solid var(--border);
+  }
+  .weekdays div{
+    padding:10px 0;
+    text-align:center;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .weeks{
+    display:grid;
+    grid-auto-rows:1fr;
+    flex:1;
+  }
+  .week-row{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    border-bottom:1px solid var(--border);
+  }
+  .week-row:last-child{border-bottom:none;}
+  .day-cell{
+    border-right:1px solid var(--border);
+    padding:6px 6px 8px;
+    min-height:96px;
+    position:relative;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    transition:background .12s ease;
+  }
+  .day-cell:hover{background:#FBFAFE;}
+  .day-cell:last-child{border-right:none;}
+  .day-cell.other-month{background:#FCFCFD;}
+  .day-cell.other-month .day-num{color:#C9C6DA;}
+  .day-num{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+  }
+  .day-cell.today .day-num{
+    background:var(--accent);
+    color:#fff;
+  }
+  .events-list{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    overflow:hidden;
+  }
+  .event-pill{
+    font-size:11px;
+    font-weight:600;
+    padding:3px 6px;
+    border-radius:6px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    cursor:pointer;
+  }
+  .more-pill{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding:1px 6px;
+  }
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(45,43,58,0.35);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:16px;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:#fff;
+    border-radius:16px;
+    width:100%;
+    max-width:400px;
+    padding:22px 22px 20px;
+    box-shadow:0 20px 60px rgba(45,43,58,0.25);
+    max-height:90vh;
+    overflow-y:auto;
+  }
+  .modal h2{
+    font-family:'Alex Brush', cursive;
+    font-size:32px;
+    margin:0 0 14px;
+    font-weight:400;
+  }
+  .field{
+    margin-bottom:13px;
+  }
+  .field label{
+    display:block;
+    font-size:11.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+  }
+  .field input{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:9px 11px;
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .field input:focus{outline:2px solid var(--periwinkle-soft);}
+  .field select{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:9px 11px;
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .field select:focus{outline:2px solid var(--periwinkle-soft);}
+  .row-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .color-picker{
+    display:flex;
+    gap:9px;
+    margin-top:2px;
+  }
+  .color-opt{
+    width:30px;height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    border:2px solid transparent;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .color-opt.selected{
+    border-color:var(--ink);
+  }
+  .color-opt svg{width:14px;height:14px;stroke:#fff;stroke-width:3;display:none;}
+  .color-opt.selected svg{display:block;}
+  .modal-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+    gap:8px;
+  }
+  .modal-actions .left{display:flex;gap:8px;}
+  .modal-actions .right{display:flex;gap:8px;}
+  .icon-btn{
+    background:none;border:none;cursor:pointer;
+    color:var(--ink-soft);
+    font-size:13px;
+    padding:8px 6px;
+  }
+  .icon-btn:hover{color:var(--burgundy);}
+  .toast{
+    position:fixed;
+    bottom:22px;left:50%;
+    transform:translateX(-50%) translateY(10px);
+    background:var(--ink);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:500;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:100;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:760px){
+    .app{flex-direction:column;}
+    .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;flex-wrap:wrap;}
+    .chores{width:100%;max-height:220px;}
+    .main{padding:18px;}
+    .day-cell{min-height:64px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="brand"><span class="dot" id="brandDot"></span>Louise</div>
+    <button class="btn btn-primary btn-block" id="newEventBtn">+ New event</button>
+
+    <div>
+      <div class="section-label">Chores</div>
+      <div class="chore-add">
+        <input type="text" id="choreInput" placeholder="Add a chore…" />
+        <button id="choreAddBtn">+</button>
+      </div>
+      <div class="chores" id="choreList"></div>
+    </div>
+
+    <div>
+      <div class="section-label" style="margin-bottom:8px;">Palette</div>
+      <div class="theme-switch" id="themeSwitch"></div>
+      <div class="legend" id="legend" style="margin-top:10px;"></div>
+    </div>
+
+    <div>
+      <div class="section-label" style="margin-bottom:8px; display:flex; align-items:center; gap:8px;">
+        App icon color
+        <img id="iconPreview" alt="App icon preview" style="width:24px;height:24px;border-radius:7px;" />
+      </div>
+      <div class="icon-color-picker" id="iconColorPicker"></div>
+    </div>
+
+    <button class="btn btn-ghost btn-block" id="notifBtn">🔔 Enable reminders</button>
+
+    <div class="shared-note">This calendar and chore list are shared — anyone who opens this app sees the same events, chores, and palette choice.</div>
+  </div>
+
+  <div class="main">
+    <div class="cal-header">
+      <div>
+        <div class="cal-title" id="calTitle">Month Year</div>
+        <div class="status-bar" id="statusBar">
+          <span id="clockText">--:--</span>
+          <span class="status-dot">·</span>
+          <span id="weatherText">Getting weather…</span>
+        </div>
+      </div>
+      <div class="cal-nav">
+        <button class="nav-btn" id="prevBtn">‹</button>
+        <button class="btn btn-ghost" id="todayBtn">Today</button>
+        <button class="nav-btn" id="nextBtn">›</button>
+      </div>
+    </div>
+
+    <div class="grid-wrap">
+      <div class="weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div class="weeks" id="weeks"></div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">New event</h2>
+    <div class="field">
+      <label>Title</label>
+      <input type="text" id="evTitle" placeholder="Event title" />
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="evDate" />
+      </div>
+      <div class="field">
+        <label>Time</label>
+        <input type="time" id="evTime" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Location</label>
+      <input type="text" id="evLocation" placeholder="Add a location" />
+    </div>
+    <div class="field">
+      <label>Color</label>
+      <div class="color-picker" id="colorPicker"></div>
+    </div>
+    <div class="field">
+      <label>Reminder</label>
+      <select id="evReminder">
+        <option value="">No reminder</option>
+        <option value="0">At time of event</option>
+        <option value="5">5 minutes before</option>
+        <option value="15">15 minutes before</option>
+        <option value="30">30 minutes before</option>
+        <option value="60">1 hour before</option>
+        <option value="1440">1 day before</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <div class="left">
+        <button class="icon-btn" id="deleteBtn" style="display:none;">Delete</button>
+        <button class="icon-btn" id="shareBtn" style="display:none;">Share</button>
+      </div>
+      <div class="right">
+        <button class="btn btn-ghost" id="cancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Storage adapter: uses Claude.ai's window.storage when available (in-chat preview),
+// otherwise falls back to localStorage — which is what persists data when this app
+// is downloaded and run on its own (double-clicked, or served locally/hosted).
+const Store = {
+  async get(key, shared){
+    if (window.storage) return window.storage.get(key, shared);
+    const raw = localStorage.getItem('louise:' + key);
+    if (raw === null) throw new Error('not found');
+    return { key, value: raw, shared };
+  },
+  async set(key, value, shared){
+    if (window.storage) return window.storage.set(key, value, shared);
+    localStorage.setItem('louise:' + key, value);
+    return { key, value, shared };
+  }
+};
+
+const PALETTES = {
+  sophisticated: {
+    label: 'Sophisticated City',
+    colors: [
+      { bg:'#9BABBE', text:'#3A4B5C' },
+      { bg:'#D0D9E2', text:'#4A5A68' },
+      { bg:'#C3C2D5', text:'#4F4E68' },
+      { bg:'#EBE2DD', text:'#6B5D55' },
+      { bg:'#D9C8BF', text:'#6B5646' },
+      { bg:'#DEDDE7', text:'#55536B' },
+    ]
+  },
+  tonedDown: {
+    label: 'Toned Down',
+    colors: [
+      { bg:'#F5E8E1', text:'#8A6F5F' },
+      { bg:'#E5D6CD', text:'#7A6355' },
+      { bg:'#F7F2EF', text:'#8A8078' },
+      { bg:'#DCC3B4', text:'#6E4F3B' },
+      { bg:'#D2DAE3', text:'#4C5A68' },
+      { bg:'#E8EBEE', text:'#5A626B' },
+    ]
+  }
+};
+
+let activeTheme = 'sophisticated';
+let viewDate = new Date();
+viewDate.setDate(1);
+let events = [];
+let chores = [];
+let editingEventId = null;
+let selectedColorIndex = 0;
+let notifsEnabled = false;
+const firedReminders = new Set();
+
+function currentPalette(){ return PALETTES[activeTheme].colors; }
+function colorFor(index){ return currentPalette()[index] || currentPalette()[0]; }
+
+const $ = (id) => document.getElementById(id);
+
+function pad(n){ return n.toString().padStart(2,'0'); }
+function dateKey(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+async function loadData(){
+  try{
+    const ev = await Store.get('events', true);
+    events = ev ? JSON.parse(ev.value) : [];
+  }catch(e){ events = []; }
+  try{
+    const ch = await Store.get('chores', true);
+    chores = ch ? JSON.parse(ch.value) : [];
+  }catch(e){ chores = []; }
+  try{
+    const th = await Store.get('theme', true);
+    activeTheme = th && PALETTES[th.value] ? th.value : 'sophisticated';
+  }catch(e){ activeTheme = 'sophisticated'; }
+  try{
+    const ic = await Store.get('iconColor', true);
+    iconColorHex = ic && isValidIconColor(ic.value) ? ic.value : ICON_COLORS[0].hex;
+  }catch(e){ iconColorHex = ICON_COLORS[0].hex; }
+  renderThemeSwitch();
+  renderLegend();
+  renderIconColorPicker();
+  await applyIconColor(iconColorHex, false);
+  renderCalendar();
+  renderChores();
+  startReminderLoop();
+}
+
+async function saveEvents(){
+  try{ await Store.set('events', JSON.stringify(events), true); }
+  catch(e){ showToast('Could not save — try again'); }
+}
+async function saveChores(){
+  try{ await Store.set('chores', JSON.stringify(chores), true); }
+  catch(e){ showToast('Could not save — try again'); }
+}
+async function saveTheme(){
+  try{ await Store.set('theme', activeTheme, true); }
+  catch(e){ showToast('Could not save palette — try again'); }
+}
+
+function renderThemeSwitch(){
+  const wrap = $('themeSwitch');
+  wrap.innerHTML = '';
+  Object.keys(PALETTES).forEach(key=>{
+    const p = PALETTES[key];
+    const card = document.createElement('div');
+    card.className = 'theme-card' + (key===activeTheme ? ' active':'');
+    const sw = document.createElement('div');
+    sw.className = 'swatches';
+    p.colors.forEach(c=>{
+      const dot = document.createElement('span');
+      dot.style.background = c.bg;
+      sw.appendChild(dot);
+    });
+    const name = document.createElement('div');
+    name.className = 'theme-name';
+    name.textContent = p.label;
+    card.appendChild(sw);
+    card.appendChild(name);
+    card.addEventListener('click', async ()=>{
+      if(activeTheme===key) return;
+      activeTheme = key;
+      await saveTheme();
+      renderThemeSwitch();
+      renderLegend();
+      renderCalendar();
+      if($('overlay').classList.contains('open')) buildColorPicker();
+    });
+    wrap.appendChild(card);
+  });
+}
+
+function renderLegend(){
+  const legend = $('legend');
+  legend.innerHTML = '';
+  currentPalette().forEach(c=>{
+    const row = document.createElement('div');
+    row.className = 'legend-row';
+    row.innerHTML = `<span class="swatch" style="background:${c.bg}"></span>${c.bg}`;
+    legend.appendChild(row);
+  });
+}
+
+// ----- App icon color -----
+const ICON_COLORS = [
+  { name:'Terracotta',   hex:'#DDB398' },
+  { name:'Sunset',       hex:'#F8C5AD' },
+  { name:'Peach',        hex:'#FFCBBC' },
+  { name:'Blush',        hex:'#FBE0D2' },
+  { name:'Cream',        hex:'#F9EEE2' },
+];
+let iconColorHex = ICON_COLORS[0].hex;
+let iconManifestUrl = null;
+
+function isValidIconColor(hex){ return ICON_COLORS.some(c=>c.hex.toLowerCase()===String(hex).toLowerCase()); }
+
+function textColorFor(bgHex){
+  const r = parseInt(bgHex.slice(1,3),16), g = parseInt(bgHex.slice(3,5),16), b = parseInt(bgHex.slice(5,7),16);
+  const luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
+  return luminance > 0.6 ? '#3D2E52' : '#FFFFFF';
+}
+
+async function generateIconDataUrl(bgHex, size){
+  try{
+    await document.fonts.load(`400 ${Math.round(size*0.5)}px "Alex Brush"`);
+    await document.fonts.ready;
+  }catch(e){ /* font may already be loaded */ }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const pad = size*0.06;
+  const radius = size*0.22;
+  ctx.fillStyle = bgHex;
+  ctx.beginPath();
+  ctx.moveTo(pad+radius, pad);
+  ctx.arcTo(size-pad, pad, size-pad, size-pad, radius);
+  ctx.arcTo(size-pad, size-pad, pad, size-pad, radius);
+  ctx.arcTo(pad, size-pad, pad, pad, radius);
+  ctx.arcTo(pad, pad, size-pad, pad, radius);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = textColorFor(bgHex);
+  ctx.font = `400 ${Math.round(size*0.62)}px "Alex Brush", cursive`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('L', size/2, size/2 + size*0.03);
+
+  return canvas.toDataURL('image/png');
+}
+
+async function applyIconColor(hex, persist){
+  iconColorHex = hex;
+  const dataUrl = await generateIconDataUrl(hex, 512);
+
+  const preview = $('iconPreview');
+  if(preview) preview.src = dataUrl;
+
+  const brandDot = $('brandDot');
+  if(brandDot){ brandDot.style.background = hex; }
+
+  const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+  if(appleIcon) appleIcon.href = dataUrl;
+
+  const themeColorMeta = document.getElementById('themeColorMeta');
+  if(themeColorMeta) themeColorMeta.content = hex;
+
+  let favicon = document.querySelector('link[rel="icon"]');
+  if(!favicon){
+    favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    document.head.appendChild(favicon);
+  }
+  favicon.href = dataUrl;
+
+  try{
+    const manifestRes = await fetch('manifest.json');
+    const manifest = await manifestRes.json();
+    manifest.icons = [
+      { src: dataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+      { src: dataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+    ];
+    manifest.theme_color = hex;
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    if(iconManifestUrl) URL.revokeObjectURL(iconManifestUrl);
+    iconManifestUrl = URL.createObjectURL(blob);
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if(manifestLink) manifestLink.href = iconManifestUrl;
+  }catch(e){ /* manifest.json may not be hosted alongside this file yet */ }
+
+  renderIconColorPicker();
+  if(persist) await saveIconColor();
+}
+
+async function saveIconColor(){
+  try{ await Store.set('iconColor', iconColorHex, true); }
+  catch(e){ showToast('Could not save icon color — try again'); }
+}
+
+function renderIconColorPicker(){
+  const wrap = $('iconColorPicker');
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  ICON_COLORS.forEach(c=>{
+    const opt = document.createElement('div');
+    opt.className = 'icon-color-opt' + (c.hex===iconColorHex ? ' selected':'');
+    opt.style.background = c.hex;
+    opt.title = c.name;
+    opt.addEventListener('click', ()=>{
+      if(c.hex===iconColorHex) return;
+      applyIconColor(c.hex, true);
+    });
+    wrap.appendChild(opt);
+  });
+}
+
+function renderCalendar(){
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  $('calTitle').textContent = viewDate.toLocaleString('default',{month:'long', year:'numeric'});
+
+  const firstDay = new Date(year, month, 1);
+  const startOffset = firstDay.getDay();
+  const gridStart = new Date(year, month, 1 - startOffset);
+
+  const totalCells = 42;
+  const weeksEl = $('weeks');
+  weeksEl.innerHTML = '';
+
+  const today = new Date();
+  const todayKey = dateKey(today);
+
+  for(let w=0; w<6; w++){
+    const row = document.createElement('div');
+    row.className = 'week-row';
+    for(let d=0; d<7; d++){
+      const cellDate = new Date(gridStart);
+      cellDate.setDate(gridStart.getDate() + w*7 + d);
+      const key = dateKey(cellDate);
+      const isOtherMonth = cellDate.getMonth() !== month;
+
+      const cell = document.createElement('div');
+      cell.className = 'day-cell' + (isOtherMonth ? ' other-month':'') + (key===todayKey ? ' today':'');
+      cell.dataset.date = key;
+
+      const num = document.createElement('div');
+      num.className = 'day-num';
+      num.textContent = cellDate.getDate();
+      cell.appendChild(num);
+
+      const dayEvents = events.filter(e=>e.date===key).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+      const list = document.createElement('div');
+      list.className = 'events-list';
+      const maxShow = 3;
+      dayEvents.slice(0,maxShow).forEach(ev=>{
+        const pill = document.createElement('div');
+        const c = colorFor(ev.colorIndex || 0);
+        pill.className = 'event-pill';
+        pill.style.background = c.bg;
+        pill.style.color = c.text;
+        pill.textContent = (ev.time ? formatTime(ev.time)+' ' : '') + ev.title;
+        pill.addEventListener('click', (e)=>{ e.stopPropagation(); openEditModal(ev.id); });
+        list.appendChild(pill);
+      });
+      if(dayEvents.length > maxShow){
+        const more = document.createElement('div');
+        more.className = 'more-pill';
+        more.textContent = `+${dayEvents.length - maxShow} more`;
+        list.appendChild(more);
+      }
+      cell.appendChild(list);
+
+      cell.addEventListener('click', ()=> openNewModal(key));
+      row.appendChild(cell);
+    }
+    weeksEl.appendChild(row);
+  }
+}
+
+function formatTime(t){
+  const [h,m] = t.split(':').map(Number);
+  const ampm = h>=12 ? 'PM':'AM';
+  const h12 = ((h+11)%12)+1;
+  return `${h12}:${pad(m)}${ampm}`;
+}
+
+function buildColorPicker(){
+  const picker = $('colorPicker');
+  picker.innerHTML = '';
+  currentPalette().forEach((c, index)=>{
+    const opt = document.createElement('div');
+    opt.className = 'color-opt' + (index===selectedColorIndex ? ' selected':'');
+    opt.style.background = c.bg;
+    opt.style.borderColor = index===selectedColorIndex ? c.text : 'transparent';
+    opt.innerHTML = `<svg viewBox="0 0 24 24" fill="none" style="stroke:${c.text} !important" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    opt.addEventListener('click', ()=>{
+      selectedColorIndex = index;
+      document.querySelectorAll('.color-opt').forEach(o=>{ o.classList.remove('selected'); o.style.borderColor='transparent'; });
+      opt.classList.add('selected');
+      opt.style.borderColor = c.text;
+    });
+    picker.appendChild(opt);
+  });
+}
+
+function openNewModal(dateKeyStr){
+  editingEventId = null;
+  selectedColorIndex = 0;
+  $('modalTitle').textContent = 'New event';
+  $('evTitle').value = '';
+  $('evDate').value = dateKeyStr || dateKey(new Date());
+  $('evTime').value = '';
+  $('evLocation').value = '';
+  $('evReminder').value = '';
+  $('deleteBtn').style.display = 'none';
+  $('shareBtn').style.display = 'none';
+  buildColorPicker();
+  $('overlay').classList.add('open');
+  setTimeout(()=>$('evTitle').focus(), 50);
+}
+
+function openEditModal(id){
+  const ev = events.find(e=>e.id===id);
+  if(!ev) return;
+  editingEventId = id;
+  selectedColorIndex = ev.colorIndex || 0;
+  $('modalTitle').textContent = 'Edit event';
+  $('evTitle').value = ev.title;
+  $('evDate').value = ev.date;
+  $('evTime').value = ev.time || '';
+  $('evLocation').value = ev.location || '';
+  $('evReminder').value = (ev.reminderMinutes === null || ev.reminderMinutes === undefined) ? '' : String(ev.reminderMinutes);
+  $('deleteBtn').style.display = 'inline-block';
+  $('shareBtn').style.display = 'inline-block';
+  buildColorPicker();
+  $('overlay').classList.add('open');
+}
+
+function closeModal(){
+  $('overlay').classList.remove('open');
+  editingEventId = null;
+}
+
+async function saveEvent(){
+  const title = $('evTitle').value.trim();
+  const date = $('evDate').value;
+  if(!title || !date){
+    showToast('Add a title and date first');
+    return;
+  }
+  const time = $('evTime').value;
+  const location = $('evLocation').value.trim();
+  const reminderRaw = $('evReminder').value;
+  const reminderMinutes = reminderRaw === '' ? null : Number(reminderRaw);
+
+  if(editingEventId){
+    const ev = events.find(e=>e.id===editingEventId);
+    Object.assign(ev, { title, date, time, location, colorIndex:selectedColorIndex, reminderMinutes });
+    firedReminders.delete(editingEventId);
+  } else {
+    events.push({ id:uid(), title, date, time, location, colorIndex:selectedColorIndex, reminderMinutes });
+  }
+  await saveEvents();
+  renderCalendar();
+  closeModal();
+  showToast(reminderMinutes !== null && !notifsEnabled ? 'Event saved — enable reminders in the sidebar to get notified' : 'Event saved');
+}
+
+async function deleteEvent(){
+  if(!editingEventId) return;
+  events = events.filter(e=>e.id!==editingEventId);
+  await saveEvents();
+  renderCalendar();
+  closeModal();
+  showToast('Event deleted');
+}
+
+async function shareEvent(){
+  const ev = events.find(e=>e.id===editingEventId);
+  if(!ev) return;
+  const lines = [
+    ev.title,
+    ev.date + (ev.time ? ` at ${formatTime(ev.time)}` : ''),
+    ev.location ? `Location: ${ev.location}` : null
+  ].filter(Boolean);
+  const text = lines.join('\n');
+
+  if(navigator.share){
+    try{
+      await navigator.share({ title: ev.title, text });
+      return;
+    }catch(e){
+      if(e && e.name === 'AbortError') return;
+      // fall through to clipboard if share failed for another reason
+    }
+  }
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>{
+      showToast('Event details copied — paste to share');
+    }).catch(()=>{
+      showToast(text);
+    });
+  } else {
+    showToast(text);
+  }
+}
+
+// ----- Reminders -----
+function requestNotifPermission(){
+  if(!('Notification' in window)){
+    showToast('Notifications are not supported in this browser');
+    return;
+  }
+  Notification.requestPermission().then(perm=>{
+    notifsEnabled = perm === 'granted';
+    $('notifBtn').textContent = notifsEnabled ? '🔔 Reminders on' : '🔔 Enable reminders';
+    showToast(notifsEnabled ? 'Reminders enabled — keep this tab open to receive them' : 'Notifications were not allowed');
+  });
+}
+
+function startReminderLoop(){
+  checkReminders();
+  setInterval(checkReminders, 20000);
+}
+
+function checkReminders(){
+  const now = new Date();
+  events.forEach(ev=>{
+    if(ev.reminderMinutes === null || ev.reminderMinutes === undefined) return;
+    if(!ev.time) return;
+    if(firedReminders.has(ev.id)) return;
+    const eventDt = new Date(`${ev.date}T${ev.time}`);
+    const reminderDt = new Date(eventDt.getTime() - ev.reminderMinutes*60000);
+    if(now >= reminderDt && now <= eventDt){
+      firedReminders.add(ev.id);
+      const body = (ev.time ? formatTime(ev.time) : '') + (ev.location ? ` · ${ev.location}` : '');
+      if(notifsEnabled && Notification.permission === 'granted'){
+        new Notification(`Reminder: ${ev.title}`, { body });
+      } else {
+        showToast(`Reminder: ${ev.title}${body ? ' — '+body : ''}`);
+      }
+    }
+  });
+}
+
+// ----- Chores -----
+function renderChores(){
+  const list = $('choreList');
+  list.innerHTML = '';
+  if(chores.length===0){
+    const empty = document.createElement('div');
+    empty.className = 'chore-empty';
+    empty.textContent = 'No chores yet — add one above.';
+    list.appendChild(empty);
+    return;
+  }
+  chores.forEach(ch=>{
+    const item = document.createElement('div');
+    item.className = 'chore-item';
+
+    const check = document.createElement('div');
+    check.className = 'chore-check' + (ch.done ? ' done':'');
+    check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    check.addEventListener('click', async ()=>{
+      ch.done = !ch.done;
+      await saveChores();
+      renderChores();
+    });
+
+    const text = document.createElement('div');
+    text.className = 'chore-text' + (ch.done ? ' done':'');
+    text.textContent = ch.text;
+
+    const del = document.createElement('button');
+    del.className = 'chore-del';
+    del.textContent = '×';
+    del.addEventListener('click', async ()=>{
+      chores = chores.filter(c=>c.id!==ch.id);
+      await saveChores();
+      renderChores();
+    });
+
+    item.appendChild(check);
+    item.appendChild(text);
+    item.appendChild(del);
+    list.appendChild(item);
+  });
+}
+
+async function addChore(){
+  const input = $('choreInput');
+  const val = input.value.trim();
+  if(!val) return;
+  chores.push({ id:uid(), text:val, done:false });
+  input.value = '';
+  await saveChores();
+  renderChores();
+}
+
+// ----- Event listeners -----
+$('newEventBtn').addEventListener('click', ()=> openNewModal(dateKey(new Date())));
+$('prevBtn').addEventListener('click', ()=>{ viewDate.setMonth(viewDate.getMonth()-1); renderCalendar(); });
+$('nextBtn').addEventListener('click', ()=>{ viewDate.setMonth(viewDate.getMonth()+1); renderCalendar(); });
+$('todayBtn').addEventListener('click', ()=>{ viewDate = new Date(); viewDate.setDate(1); renderCalendar(); });
+$('cancelBtn').addEventListener('click', closeModal);
+$('saveBtn').addEventListener('click', saveEvent);
+$('deleteBtn').addEventListener('click', deleteEvent);
+$('shareBtn').addEventListener('click', shareEvent);
+$('overlay').addEventListener('click', (e)=>{ if(e.target.id==='overlay') closeModal(); });
+$('choreAddBtn').addEventListener('click', addChore);
+$('choreInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') addChore(); });
+$('notifBtn').addEventListener('click', requestNotifPermission);
+
+// ----- Clock -----
+function updateClock(){
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('default', { weekday:'short', month:'short', day:'numeric' });
+  const timeStr = now.toLocaleTimeString('default', { hour:'numeric', minute:'2-digit' });
+  $('clockText').textContent = `${dateStr} · ${timeStr}`;
+}
+
+// ----- Weather -----
+function celsiusToFahrenheit(c){ return Math.round((c * 9/5 + 32) * 10) / 10; }
+
+async function fetchWeatherFor(lat, lon){
+  try{
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&temperature_unit=celsius`);
+    const data = await res.json();
+    const c = data.current.temperature_2m;
+    const f = celsiusToFahrenheit(c);
+    $('weatherText').textContent = `${f}°F / ${Math.round(c)}°C`;
+  }catch(e){
+    $('weatherText').textContent = 'Weather unavailable';
+  }
+}
+
+function loadWeather(){
+  if(!('geolocation' in navigator)){
+    $('weatherText').textContent = 'Location not supported';
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (pos)=> fetchWeatherFor(pos.coords.latitude, pos.coords.longitude),
+    ()=>{ $('weatherText').textContent = 'Enable location for weather'; },
+    { timeout: 8000 }
+  );
+}
+
+// ----- PWA service worker -----
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+loadWeather();
+setInterval(loadWeather, 10 * 60 * 1000);
+
+loadData();
+</script>
+</body>
+</html>
